@@ -57,6 +57,9 @@ describe("two-player sync", () => {
     expect(green1.state.redTimeMs).toBeGreaterThan(100);
     expect(green2.state.redTimeMs).toBe(green1.state.redTimeMs);
 
+    const health = await fetch(`http://127.0.0.1:${app.port}/health`).then((res) => res.text());
+    expect(health).toBe("ok");
+
     player2.send({ type: "tap" });
     await delay(40);
 

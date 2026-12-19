@@ -7,8 +7,12 @@ import type { ClientMessage, ServerMessage } from "../shared/protocol.js";
 import { RoomManager } from "./rooms.js";
 
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || "0.0.0.0";
+const HEARTBEAT_MS = 25_000;
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
+
+type LiveSocket = WebSocket & { isAlive?: boolean };
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -34,6 +38,12 @@ export function createTugServer() {
   const wss = new WebSocketServer({ server, path: "/ws" });
 
   wss.on("connection", (socket) => {
+    const live = socket as LiveSocket;
+    live.isAlive = true;
+    live.on("pong", () => {
+      live.isAlive = true;
+    });
+
     socket.on("message", (raw) => {
       const message = parseClientMessage(raw.toString());
       if (!message) {
@@ -48,13 +58,30 @@ export function createTugServer() {
     });
   });
 
+  const heartbeat = setInterval(() => {
+    for (const socket of wss.clients) {
+      const live = socket as LiveSocket;
+      if (live.isAlive === false) {
+        live.terminate();
+        continue;
+      }
+      live.isAlive = false;
+      live.ping();
+    }
+  }, HEARTBEAT_MS);
+  heartbeat.unref();
+
+  wss.on("close", () => {
+    clearInterval(heartbeat);
+  });
+
   return { server, rooms, wss };
 }
 
 export function startServer(port = PORT) {
   const app = createTugServer();
   return new Promise<typeof app & { port: number }>((resolve) => {
-    app.server.listen(port, () => {
+    app.server.listen(port, HOST, () => {
       const address = app.server.address();
       const bound = typeof address === "object" && address ? address.port : port;
       resolve({ ...app, port: bound });

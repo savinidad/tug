@@ -51,9 +51,14 @@ let pendingCreate = false;
 let pendingJoin: string | null = null;
 let reconnectTimer = 0;
 
+function gameSocketUrl(): string {
+  // Same host the browser loaded, including HTTPS pages served through a reverse proxy.
+  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${location.host}/ws`;
+}
+
 function connect(): void {
-  const protocol = location.protocol === "https:" ? "wss" : "ws";
-  const next = new WebSocket(`${protocol}://${location.host}/ws`);
+  const next = new WebSocket(gameSocketUrl());
   socket = next;
 
   next.addEventListener("open", () => {

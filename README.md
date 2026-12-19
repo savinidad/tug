@@ -23,6 +23,8 @@ npm start
 
 Then open [http://localhost:3000](http://localhost:3000).
 
+The browser client opens `/ws` on the same host it loaded. Pages served over HTTPS use `wss://`, so the game works behind a reverse proxy that terminates TLS.
+
 For development with server reload:
 
 ```bash
