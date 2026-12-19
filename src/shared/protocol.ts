@@ -1,4 +1,4 @@
-import type { PlayerColor, ScreenColor } from "../game/state.js";
+import type { PlayerColor, ScreenColor } from "../game/state";
 
 export type PlayerSlot = 1 | 2;
 

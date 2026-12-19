@@ -23,15 +23,13 @@ npm start
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-The browser client opens `/ws` on the same host it loaded. Pages served over HTTPS use `wss://`, so the game works behind a reverse proxy that terminates TLS.
-
-For development with server reload:
+For development:
 
 ```bash
 npm run dev
 ```
 
-`PORT` overrides the default port.
+The published app talks to HTTP APIs (`/api/rooms`, `/api/join`, and room polling) so Create Game, Join Game, and taps work on hosts that serve the frontend without a raw WebSocket upgrade. Local development uses the same APIs. Room state is stored in Postgres when `DATABASE_URL` is set, and in a local database otherwise.
 
 ### How to play
 
@@ -41,10 +39,12 @@ npm run dev
 4. Tap or click the main area to flip the screen to your color. Time only counts while a color is showing.
 5. When the bar fills, use **Rematch** to reset both players to black and 50/50.
 
+If the game server cannot be reached, the lobby shows a connecting or error message instead of leaving the buttons silent.
+
 ## Test
 
 ```bash
 npm test
 ```
 
-Unit tests cover time-difference math, color flips, the win condition, and rematch/reset. The server test opens two WebSocket clients and checks that color flips stay in sync.
+Unit tests cover time-difference math, color flips, the win condition, rematch/reset, and the hosted room store.

@@ -1,7 +1,12 @@
 node_modules/
+.next/
 dist/
+.pglite/
+public/app.js
 public/app.js.map
 .DS_Store
 *.log
 .env
 coverage/
+next-env.d.ts
+tsconfig.tsbuildinfo

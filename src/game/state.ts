@@ -1,4 +1,4 @@
-import { WIN_LEAD_MS } from "../shared/constants.js";
+import { WIN_LEAD_MS } from "../shared/constants";
 
 export type PlayerColor = "red" | "green";
 export type ScreenColor = "black" | PlayerColor;

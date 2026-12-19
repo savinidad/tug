@@ -11,8 +11,8 @@ import {
   startRound,
   timeDifferenceMs,
   winnerFromTimes,
-} from "../src/game/state.js";
-import { WIN_LEAD_MS } from "../src/shared/constants.js";
+} from "../src/game/state";
+import { WIN_LEAD_MS } from "../src/shared/constants";
 
 describe("time-difference calculation", () => {
   it("starts at a zero net lead", () => {
