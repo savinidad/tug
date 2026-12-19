@@ -1,0 +1,31 @@
+{
+  "name": "tug",
+  "version": "1.0.0",
+  "description": "Two-player real-time tug-of-war web game",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:client": "esbuild src/client/main.ts --bundle --outfile=public/app.js --format=iife --target=es2020 --sourcemap",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:client && npm run build:server",
+    "dev": "npm run build:client && tsx watch src/server/index.ts",
+    "prestart": "npm run build",
+    "start": "node dist/server/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Tug</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="lobby" class="screen lobby">
+      <div class="card">
+        <p class="eyebrow">Two players · one screen</p>
+        <h1>Tug</h1>
+        <p class="lede">Tap to claim the color. Hold the lead to fill the bar.</p>
+        <button id="create-game" class="primary" type="button">Create Game</button>
+        <div class="divider"><span>or join</span></div>
+        <form id="join-form" class="join-row">
+          <input
+            id="join-code"
+            name="code"
+            maxlength="8"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="CODE"
+            aria-label="Room code"
+          />
+          <button type="submit">Join Game</button>
+        </form>
+        <p id="lobby-error" class="error" role="alert"></p>
+      </div>
+    </main>
+
+    <section id="waiting" class="screen waiting" hidden>
+      <div class="card">
+        <p class="eyebrow">Waiting for Player 2</p>
+        <h1 id="waiting-code">----</h1>
+        <p class="lede">Share this link. It joins automatically as Green.</p>
+        <div class="share-row">
+          <input id="share-url" readonly />
+          <button id="copy-link" type="button">Copy link</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="game" hidden>
+      <div id="playfield" class="playfield" data-color="black">
+        <p id="status" class="status"></p>
+      </div>
+      <div id="bar" class="bar" data-player="1" aria-hidden="true">
+        <div id="bar-left" class="bar-side" data-color="red"></div>
+        <div id="bar-right" class="bar-side" data-color="green"></div>
+      </div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="overlay-card">
+          <h2 id="overlay-title">You win</h2>
+          <p id="overlay-body"></p>
+          <button id="rematch" class="primary" type="button">Rematch</button>
+          <button id="back-lobby" type="button" hidden>Back to lobby</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
