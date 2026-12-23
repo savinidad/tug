@@ -1,8 +1,8 @@
 /** Net lead, in milliseconds, that fills the bar and wins the round. */
-export const WIN_LEAD_MS = 10_000;
+export const WIN_LEAD_MS = 2_000;
 
-/** How often the server broadcasts live time while a color is active. */
-export const STATE_TICK_MS = 50;
+/** How often each client polls authoritative room state. */
+export const POLL_INTERVAL_MS = 50;
 
 /** Unambiguous room-code alphabet (no 0/O or 1/I). */
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

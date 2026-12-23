@@ -21,21 +21,25 @@ describe("time-difference calculation", () => {
     expect(barShares(0, 0)).toEqual({ redShare: 0.5, greenShare: 0.5, netMs: 0 });
   });
 
+  it("uses a 2 second lead to fill the bar", () => {
+    expect(WIN_LEAD_MS).toBe(2_000);
+  });
+
   it("maps a positive red lead onto a larger red share", () => {
-    const shares = barShares(7_500, 2_500);
-    expect(shares.netMs).toBe(5_000);
+    const shares = barShares(1_500, 500);
+    expect(shares.netMs).toBe(1_000);
     expect(shares.redShare).toBeCloseTo(0.75);
     expect(shares.greenShare).toBeCloseTo(0.25);
   });
 
   it("clamps the bar at a full win lead", () => {
-    expect(barShares(20_000, 0).redShare).toBe(1);
-    expect(barShares(0, 20_000).greenShare).toBe(1);
+    expect(barShares(WIN_LEAD_MS, 0).redShare).toBe(1);
+    expect(barShares(0, WIN_LEAD_MS).greenShare).toBe(1);
   });
 
   it("puts each player's own color on the left", () => {
-    expect(leftShareForPlayer(1, 8_000, 2_000)).toBeCloseTo(0.8);
-    expect(leftShareForPlayer(2, 8_000, 2_000)).toBeCloseTo(0.2);
+    expect(leftShareForPlayer(1, 1_600, 400)).toBeCloseTo(0.8);
+    expect(leftShareForPlayer(2, 1_600, 400)).toBeCloseTo(0.2);
   });
 });
 

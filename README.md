@@ -2,7 +2,7 @@
 
 Two-player real-time tug-of-war. Player 1 is **Red**, Player 2 is **Green**. Tap the main screen to claim your color; the bottom bar fills toward whoever has spent more time on their color.
 
-A round is won when one player builds a net lead of `WIN_LEAD_MS` (10 seconds by default). That constant lives in `src/shared/constants.ts`.
+A round is won when one player builds a net lead of `WIN_LEAD_MS` (2 seconds). That constant lives in `src/shared/constants.ts`. Clients poll room state every `POLL_INTERVAL_MS` (50 ms) so the faster bar stays in sync.
 
 ## Requirements
 

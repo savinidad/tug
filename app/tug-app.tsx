@@ -8,7 +8,7 @@ import {
   type GameState,
   type PlayerColor,
 } from "../src/game/state";
-import { WIN_LEAD_MS } from "../src/shared/constants";
+import { POLL_INTERVAL_MS, WIN_LEAD_MS } from "../src/shared/constants";
 import type { GameSnapshot, PlayerSlot } from "../src/shared/protocol";
 import type { RoomView, SeatGrant } from "../src/server/store";
 
@@ -91,7 +91,7 @@ export function TugApp() {
         if (stopped) return;
         setError(messageOf(err, "Lost connection to the game. Retrying…"));
       } finally {
-        if (!stopped) timer = window.setTimeout(poll, 90);
+        if (!stopped) timer = window.setTimeout(poll, POLL_INTERVAL_MS);
       }
     };
 
